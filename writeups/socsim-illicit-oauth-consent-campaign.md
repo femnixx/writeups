@@ -63,7 +63,7 @@ About four hours after the first compromise, a second employee was targeted with
 | Initial Access | Phishing: Spearphishing Link | T1566.002 |
 | Credential Access | Adversary-in-the-Middle | T1557 |
 | Persistence | Steal Application Access Token (OAuth consent) | T1528 |
-| Persistence | Account Manipulation: Device Registration | T1098.005 [confirm sub-technique for MFA method registration] |
+| Persistence | Account Manipulation: Device Registration | T1098.005 |
 | Exfiltration | Exfiltration Over Web Service | T1567 |
 
 ## Response and recommendations
