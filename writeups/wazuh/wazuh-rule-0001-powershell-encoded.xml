@@ -1,0 +1,16 @@
+<group name="sysmon,">
+
+  <rule id="100001" level="10">
+    <if_sid>701</if_sid>
+    <field name="win.eventdata.eventID">^1$</field>
+    <field name="win.eventdata.ParentImage" type="pcre2">\\wscript\.exe$|\\cscript\.exe$|\\cmd\.exe$|\\winword\.exe$|\\excel\.exe$|\\powerpnt\.exe$</field>
+    <field name="win.eventdata.CommandLine" type="pcre2">-EncodedCommand</field>
+    <field name="win.eventdata.Image" type="pcre2">\\powershell\.exe$|\\pwsh\.exe$</field>
+    <description>Malicious Hidden PowerShell Instance Creation - encoded PowerShell spawned from script host or Office (MITRE T1027.010 / T1059.001)</description>
+    <mitre>
+      <id>T1027.010</id>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+</group>

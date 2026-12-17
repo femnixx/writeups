@@ -1,0 +1,25 @@
+title: Registry Run Key Persistence
+id: b64d4161-009f-4009-ab74-cd4471503f0e
+status: test
+description: Detects registry persistence through setting a value in the Run key.
+author: femnixx
+date: 2026/12/17
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+tags:
+    - attack.execution
+    - attack.T1547.001
+logsource:
+    product: windows
+    service: sysmon
+    definition: 'Event ID 13 (registry value set)'
+detection:
+    selection:
+        Image|endswith: '\System32\reg.exe'
+        TargetObject|contains: '\CurrentVersion\Run'
+    filter_msi:
+        ParentImage|endswith: '\msiexec.exe'
+    condition: selection and not filter_msi
+falsepositives:
+    - Legitimate admin or software installer adding a registry key under Run
+level: medium

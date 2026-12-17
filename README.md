@@ -197,9 +197,16 @@ Investigated an LLMNR poisoning and NTLM relay attack — my first exposure to t
 
 ## Homelab & Detection Rules
 
-### Sigma rule: Malicious Hidden PowerShell Instance Creation
+### Sigma rules
 
-Detects an encoded PowerShell instance spawned from a parent script host (wscript/cscript) — a common living-off-the-land attack chain for obfuscated payload delivery.
+Both rules are written in Sigma format and live under `writeups/sigma/`. They target Windows Sysmon event logs (Event ID 1 for process creation, Event ID 13 for registry value set) and convert cleanly through `sigmac` to Wazuh-native XML rules.
+
+| Rule | File | MITRE | Level |
+|------|------|-------|-------|
+| Malicious Hidden PowerShell Instance Creation | `writeups/sigma/powershell-encoded-from-script-host.yml` | T1027.010 / T1059.001 | high |
+| Registry Run Key Persistence | `writeups/sigma/registry-run-key-persistence.yml` | T1547.001 | medium |
+
+#### 1. Malicious Hidden PowerShell Instance Creation
 
 ```yaml
 title: Malicious Hidden PowerShell Instance Creation
@@ -217,8 +224,9 @@ tags:
     - attack.execution
     - attack.defense_evasion
 logsource:
-    category: process_creation
     product: windows
+    service: sysmon
+    definition: 'Event ID 1 (process creation)'
 detection:
     selection:
         ParentImage|endswith:
@@ -241,11 +249,7 @@ level: high
 
 **Why this rule:** Wscript/cscript spawning encoded PowerShell is a classic script-based attack chain used to deliver and execute obfuscated payloads while evading signature-based detection. The rule correlates three signals — script host parent, encoded PowerShell flag, and PowerShell image — to reduce false positives while catching the technique.
 
----
-
-### Sigma rule: Registry Run Key Persistence
-
-Detects registry persistence through setting a value in the Run key — a common technique for malware to achieve execution at user logon.
+#### 2. Registry Run Key Persistence
 
 ```yaml
 title: Registry Run Key Persistence
@@ -260,8 +264,9 @@ tags:
     - attack.execution
     - attack.T1547.001
 logsource:
-    category: registry_set
     product: windows
+    service: sysmon
+    definition: 'Event ID 13 (registry value set)'
 detection:
     selection:
         Image|endswith: '\System32\reg.exe'
@@ -275,6 +280,24 @@ level: medium
 ```
 
 **Why this rule:** Modifying the `Run` registry key under `CurrentVersion` is a well-known persistence mechanism (MITRE T1547.001). The rule triggers when `reg.exe` writes to the Run key, but excludes installations launched via `msiexec.exe` to reduce noise from legitimate software installers.
+
+---
+
+### Wazuh native rules
+
+Wazuh doesn't read Sigma directly — convert via `sigmac -t wazuh` or deploy the native XML rules below under `writeups/wazuh/`. Place them in `/var/ossec/etc/rules/local/` on your Wazuh manager and restart the manager.
+
+| Rule | File | MITRE | Level |
+|------|------|-------|-------|
+| Malicious Hidden PowerShell Instance Creation | `writeups/wazuh/wazuh-rule-0001-powershell-encoded.xml` | T1027.010 / T1059.001 | 10 |
+| Registry Run Key Persistence | `writeups/wazuh/wazuh-rule-0002-registry-run-key.xml` | T1547.001 | 7 |
+
+**Deployment notes:**
+- These rules expect Windows events forwarded to Wazuh via the Wazuh agent (Sysmon channel or Security channel).
+- Rule IDs `100001` and `100002` are in the custom local range — change if they conflict with your existing local rules.
+- Sysmon must be installed and configured on the Windows endpoints for Event IDs 1 and 13 to fire.
+- Test in `status: test` mode first, then promote to production once false positives are tuned in your environment.
+
 
 ---
 

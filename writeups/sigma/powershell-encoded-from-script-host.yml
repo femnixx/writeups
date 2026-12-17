@@ -1,0 +1,36 @@
+title: Malicious Hidden PowerShell Instance Creation
+id: 7b3f9a1c-4d2e-4f8a-9c5b-1e6d8a2f3c4b
+status: test
+description: Detects an encoded PowerShell instance spawned from a parent script host — common living-off-the-land attack chain for obfuscated payload delivery.
+author: femnixx
+date: 2026/12/17
+references:
+    - https://attack.mitre.org/techniques/T1027/010/
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.T1027.010
+    - attack.T1059.001
+    - attack.execution
+    - attack.defense_evasion
+logsource:
+    product: windows
+    service: sysmon
+    definition: 'Event ID 1 (process creation)'
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\cmd.exe'
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+        CommandLine|contains:
+            - '-EncodedCommand'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Legitimate admin automation using encoded PowerShell via script hosts or Office macros
+level: high

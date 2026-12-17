@@ -1,0 +1,15 @@
+<group name="sysmon,">
+
+  <rule id="100002" level="7">
+    <if_sid>701</if_sid>
+    <field name="win.eventdata.eventID">^13$</field>
+    <field name="win.eventdata.Image" type="pcre2">\\System32\\reg\.exe$</field>
+    <field name="win.eventdata.TargetObject" type="pcre2">\\CurrentVersion\\Run</field>
+    <field name="win.eventdata.ParentImage" type="pcre2">!\\msiexec\.exe$</field>
+    <description>Registry Run Key Persistence - reg.exe writing to Run key, excluding msiexec parent (MITRE T1547.001)</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+  </rule>
+
+</group>
