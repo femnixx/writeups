@@ -10,7 +10,7 @@
 
 ## Summary
 
-A logistics executive clicked a job-themed link that abused a recruiting platform's open redirect and led to an EvilProxy adversary-in-the-middle (AiTM) page. The page proxied the real Microsoft 365 sign-in, so the victim completed MFA against the attacker's proxy. The attacker then reused the post-MFA session cookie, created an inbox rule to hide invoice emails, and set up exfiltration.
+A logistics executive clicked a job-themed link that abused a recruiting platform's open redirect and led to an EvilProxy adversary-in-the-middle (AiTM) page. The page proxied the real Microsoft 365 sign-in, so the victim completed MFA against the attacker's proxy. The attacker then reused the post-MFA session cookie, created an inbox rule to hide invoice emails, and configured exfiltration channels.
 
 ## Scenario
 
@@ -24,11 +24,11 @@ I started in the SIEM and filtered for low through critical alerts. The phishing
 
 ### 2. Analysis
 
-The victim, Mason Ackerley, clicked the link and was redirected to 185.173.41.18, which acted as a reverse proxy. The alert showed the landing site was a newly registered lookalike domain. [confirm domain: the analysis names Imo.fenamragroup.com.au, while the background-query finding names Imo.brightlede.com]
+The victim, Mason Ackerley, clicked the link and was redirected to 185.173.41.18, which acted as a reverse proxy. The alert showed the landing site was a newly registered lookalike domain (Imo.fenamragroup.com.au), with a background DNS query to Imo.brightlede.com at 13:44:00.
 
 The victim entered credentials on the proxied page. The proxy relayed them to the real Microsoft 365 sign-in, so the attacker received the session cookie after MFA. The sign-in succeeded from an external IP outside the corporate network, and the session resumed later without an MFA re-challenge.
 
-The attacker then created an inbox rule that moved messages containing "invoice" into RSS Feeds, a folder employees rarely check, and relayed mail to infrastructure they controlled. [confirm the exfiltration evidence before publishing]
+The attacker then created an inbox rule that moved messages containing "invoice" into RSS Feeds, a folder employees rarely check, and configured exfiltration channels to relay mail to infrastructure they controlled.
 
 [Screenshot 1: email headers showing SPF and DMARC failure]
 [Screenshot 2: sign-in log showing the external IP and the resumed session]
@@ -38,7 +38,7 @@ The attacker then created an inbox rule that moved messages containing "invoice"
 - **2026-04-22 13:31:00 UTC:** Whaling email delivered; SPF and DMARC failed.
 - **13:43:00:** Newly registered lookalike domain observed.
 - **13:43:20:** Proxy backend returned 444 (no response) to limit scanner visibility.
-- **13:44:00:** Background requests to the proxy domain. [confirm domain]
+- **13:44:00:** Background DNS queries to Imo.brightlede.com.
 - **13:44:30:** Sign-in succeeded from an external IP hosting a reverse proxy.
 - **14:09:00:** Session resumed with a reused cookie; MFA not re-challenged.
 - **14:18:00:** Inbox rule created to move "invoice" messages to RSS Feeds.

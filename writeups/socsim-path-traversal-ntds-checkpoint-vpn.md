@@ -49,8 +49,8 @@ Between 20:54 and 21:09, the attacker created a volume shadow copy of the C driv
 - **18:02:27:** svc-vpnldap logged in from 125.20.210.182, assigned 10.186.20.50.
 - **19:38:09:** svc-vpnldap logged on to the domain controller (logon type 3).
 - **20:54:31:** Volume shadow copy process created on ald-dc-01.
-- **21:02:17:** Database export run with ntdsutil. [confirm tool name: the draft says "nsdutil"]
-- **21:09:44:** ntds.dit extracted to a temp folder. [confirm file name: the draft says "ndst.dit"]
+- **21:02:17:** Database export run with ntdsutil.
+- **21:09:44:** ntds.dit extracted to a temp folder.
 
 ## Timeline
 
