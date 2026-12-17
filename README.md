@@ -189,7 +189,7 @@ Investigated an LLMNR poisoning and NTLM relay attack — my first exposure to t
 
 **Concepts:** Network forensics, IOC extraction and pivoting, PowerShell deobfuscation, MITRE ATT&CK mapping, CVE correlation, CIDR notation and network fundamentals, Kerberos/SMB/HTTP protocol analysis, incident containment planning
 
-**Platforms practiced on:** CyberDefenders, Blue Team Labs Online, MalwareTrafficAnalysis.net, TryHackMe
+**Platforms practiced on:** CyberDefenders, Blue Team Labs Online, MalwareTrafficAnalysis.net, TryHackMe, SOCSimulator
 
 **Programming/scripting:** Python, JavaScript, PHP — used for reading and reasoning about obfuscated/malicious code
 

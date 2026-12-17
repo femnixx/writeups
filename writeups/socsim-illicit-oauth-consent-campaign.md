@@ -27,16 +27,15 @@ I filtered alerts from low to critical. Apart from informational events, I found
 ### 2. Analysis
 
 The first sign-in attempts came from outside the established egress range, from an unmanaged device, without satisfying MFA. The sign-in attempts were most likely automated, using the credentials the victim had just typed into the fake page. MFA blocked them. [confirm: the logs show the failed attempts, not the phishing click itself]
-
-[Screenshot 1: failed sign-in attempts from an unmanaged device]
+![Failed sign-in attempts from an unmanaged device](./images/oauth-failed-signin.png)
 
 The victim then completed the sign-in through the relay and approved the consent prompt. The grant gave the impersonation app read access to email, including offline access. The attacker used that access to read mail, which likely included internal and corporate documents.
 
-[Screenshot 2: consent grant with offline mail access]
+![Consent grant with offline mail access](./images/oauth-consent-grant.png)
 
 About four hours after the first compromise, a second employee was targeted with the same method and consented to a second app. After that consent, the attacker registered a new MFA method on the account. Both the attacker and the victim then had access to the account's codes, so the attacker kept access even after a password reset.
 
-[Screenshot 3: new MFA method registration on the second account]
+![New MFA method registration on the second account](./images/oauth-mfa-registration.png)
 
 ### 3. Findings
 

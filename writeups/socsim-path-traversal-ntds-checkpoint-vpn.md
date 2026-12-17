@@ -26,18 +26,19 @@ I searched the SIEM for unauthorized VPN logons, starting at low severity. Low s
 
 At critical severity, I found a path traversal request that returned 200 OK. It came from a different IP, 103.243.24.124, which suggests the attacker rotated IPs while gathering information about the platform before attempting access.
 
-[Screenshot 1: SIEM alert for the path traversal request]
-[Screenshot 2: server response containing /etc/shadow]
+![SIEM alert for the path traversal request](./images/pathtraversal-traversal-alert.png)
+
+![Server response containing /etc/shadow](./images/pathtraversal-shadow-read.png)
 
 The same IP then read /etc/shadow, a local password-hash file, at 11:31:16. About 13 minutes later, at 11:44:52, it read the VPN/LDAP configuration file (vpn_ldap.conf), which most likely held the service account's password in plaintext or encrypted form.
 
-[Screenshot 3: vpn_ldap.conf read]
+![VPN/LDAP configuration file read](./images/pathtraversal-vpn-ldap-read.png)
 
 At 18:02:27, the attacker logged in through the Mobile Access portal as svc-vpnldap, a service account rather than a person, from a different IP, 125.20.210.182. The session received VPN pool address 10.186.20.50. At 19:38:09, the account logged on to the domain controller over the network (logon type 3).
 
 Between 20:54 and 21:09, the attacker created a volume shadow copy of the C drive on the domain controller, used a built-in Windows tool to export a copy of the database, and placed the extracted ntds.dit file in a temp folder. Using built-in tools this way is living off the land, so no malware was needed.
 
-[Screenshot 4: volume shadow copy creation event]
+![Volume shadow copy creation event](./images/pathtraversal-shadow-copy.png)
 
 ### 3. Findings
 
@@ -96,6 +97,39 @@ Between 20:54 and 21:09, the attacker created a volume shadow copy of the C driv
 - Restrict who can run backup and shadow-copy tools on domain controllers.
 - Encrypt backups and protect volume shadow copies with access controls.
 - Alert on VPN logons by service accounts, which should not log in interactively.
+
+## Detection rule
+
+```yaml
+title: Path Traversal Detection and Auto-Remediation
+id: 5b8823f6-4977-4b78-bd88-51829e1db5c0
+status: experimental
+description: |
+  Detects directory traversal exploitation attempts targeting the Check Point public VPN portal web services (CVE-2024-24919).
+  Triggers high-priority detection for automated response actions like IP blocking.
+author: SP
+date: 2026/11/04
+references:
+    - https://socsimulator.com
+logsource:
+    product: checkpoint
+    service: webserver
+detection:
+    selection_attack_pattern:
+        url|contains: '..'
+    password_exfiltration_pattern:
+        url|contains:
+            - 'etc/shadow'
+            - 'vpn_ldap.conf'
+    authorized_ips:
+        src_ip:
+            - '192.168.1.10'
+            - '10.25.0.4'
+    condition: selection_attack_pattern and password_exfiltration_pattern and not authorized_ips
+falsepositives:
+    - Automated penetration testing or vulnerability scanning by authorized administrator assets.
+level: critical
+```
 
 ## Lessons learned
 

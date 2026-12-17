@@ -30,8 +30,9 @@ The victim entered credentials on the proxied page. The proxy relayed them to th
 
 The attacker then created an inbox rule that moved messages containing "invoice" into RSS Feeds, a folder employees rarely check, and configured exfiltration channels to relay mail to infrastructure they controlled.
 
-[Screenshot 1: email headers showing SPF and DMARC failure]
-[Screenshot 2: sign-in log showing the external IP and the resumed session]
+![Email headers showing SPF and DMARC failure](./images/evilproxy-email-headers.png)
+
+![Sign-in log showing external IP and resumed session](./images/evilproxy-signin-log.png)
 
 ### 3. Findings
 
@@ -78,6 +79,33 @@ The attacker then created an inbox rule that moved messages containing "invoice"
 - Remove open redirects from trusted sites, including recruiting platforms.
 - Shorter token lifetimes and continuous access evaluation.
 - Phishing awareness training that covers link inspection and reporting.
+
+## Detection rule
+
+```yaml
+title: Azure AD Session Cookie Reused From Adversary-in-the-Middle Proxy IP
+id: c7b3e1a0-4f8d-4a11-b92c-88e441f71a9b
+status: production
+description: Detects a cloud authentication session being resumed or verified using a session cookie originating from known EvilProxy infrastructure backend network addresses.
+author: xav
+date: 2026/11/01
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection_event_type:
+        AuthenticationMethod: 'Session Resumed'
+    selection_malicious_ips:
+        # Field tracking the source connection location.
+        # Hint: Put the two malicious proxy IPs from your incident logs as a list here.
+        IPAddress:
+            - '185.173.41.18'
+            - '185.173.02.9'
+    condition: selection_event_type and selection_malicious_ips
+falsepositives:
+    - None known, as these IP addresses are confirmed malicious infrastructure nodes.
+level: critical
+```
 
 ## Lessons learned
 
