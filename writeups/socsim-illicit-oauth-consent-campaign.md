@@ -3,7 +3,7 @@
 *Scenario from SOCSimulator (CTF). Analysis by Surya Pradipta.*
 
 **Difficulty:** Medium
-**Event date (UTC):** 2026-05-12 [confirm]
+**Event date (UTC):** 2026-05-12
 **Tools:** Built-in threat intel and cloud monitoring
 
 ---
@@ -34,7 +34,7 @@ The victim then completed the sign-in through the relay and approved the consent
 
 [Screenshot 2: consent grant with offline mail access]
 
-About four hours later, a second employee was targeted with the same method and consented to a second app. [confirm: the analysis says "less than 20 minutes later" and names Adobe, but the findings show 13:46 for the second compromise, roughly four hours after the first. Confirm the brand and the timing.] After that consent, the attacker registered a new MFA method on the account. Both the attacker and the victim then had access to the account's codes, so the attacker kept access even after a password reset.
+About four hours after the first compromise, a second employee was targeted with the same method and consented to a second app. After that consent, the attacker registered a new MFA method on the account. Both the attacker and the victim then had access to the account's codes, so the attacker kept access even after a password reset.
 
 [Screenshot 3: new MFA method registration on the second account]
 
@@ -50,7 +50,7 @@ About four hours later, a second employee was targeted with the same method and 
 
 | Time (UTC) | Event | Tactic |
 | --- | --- | --- |
-| 09:18–09:19 | Credentials entered on the fake page; sign-ins blocked pending MFA [confirm time: the timeline table says 09:19:52] | Initial Access |
+| 09:18 | Credentials entered on the fake page; sign-ins blocked pending MFA | Initial Access |
 | 09:23:10 | Consent grant for the impersonation app | Persistence |
 | 09:41:28 | Mailboxes read through Microsoft Graph | Exfiltration |
 | 13:46:31 | Second victim consents | Initial Access |

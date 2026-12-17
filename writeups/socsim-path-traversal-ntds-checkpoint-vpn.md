@@ -3,7 +3,7 @@
 *Scenario from SOCSimulator (CTF). Analysis by Surya Pradipta.*
 
 **Difficulty:** Medium
-**Event date (UTC):** 2024-06-11 [confirm: the header says 2026-10-30]
+**Event date (UTC):** 2024-06-11
 **Tools:** Built-in SIEM
 
 ---
@@ -42,7 +42,7 @@ Between 20:54 and 21:09, the attacker created a volume shadow copy of the C driv
 ### 3. Findings
 
 - **09:14:33 UTC:** Portal banner and Mobile Access endpoints enumerated from 186.215.107.189.
-- **09:29:02 / 09:39:02:** Client endpoints probed from the same IP. [confirm time: the triage section says 09:29:02]
+- **09:39:02:** Client endpoints probed from the same IP.
 - **11:26:48:** Path traversal from 103.243.24.124 in the request body, reading /etc/shadow (CVE-2024-24919).
 - **11:31:16:** Gateway returned the contents of /etc/shadow.
 - **11:44:52:** vpn_ldap.conf read from the same IP.

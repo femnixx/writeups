@@ -3,7 +3,7 @@
 *Scenario from SOCSimulator (CTF). Analysis by Surya Pradipta.*
 
 **Difficulty:** Medium/Intermediate
-**Event date (UTC):** 2026-04-22 [confirm]
+**Event date (UTC):** 2026-04-22
 **Tools:** Built-in SIEM, XDR, threat intel, query tools
 
 ---
@@ -56,7 +56,7 @@ The attacker then created an inbox rule that moved messages containing "invoice"
 
 | Tactic | Technique | ID |
 | --- | --- | --- |
-| Initial Access | Phishing: Spearphishing Link | T1566.002 [confirm] |
+| Initial Access | Phishing: Spearphishing Link | T1566.002 |
 | Credential Access | Adversary-in-the-Middle | T1557 |
 | Credential Access | Steal Web Session Cookie | T1539 |
 | Defense Evasion | Hide Artifacts: Email Hiding Rules | T1564.008 |
