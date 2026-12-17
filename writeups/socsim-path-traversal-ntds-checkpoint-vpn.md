@@ -20,7 +20,7 @@ Aldermere Logistics Group terminates its remote-access VPN on a Check Point gate
 
 ### 1. Initial triage
 
-I searched the SIEM for unauthorized VPN logons, starting at low severity. Low severity returned nothing. Medium severity returned two events: 186.215.10.189 enumerated the VPN portal at 09:14:33, then probed client endpoints. This looked like reconnaissance for exposed endpoints and vulnerabilities.
+I searched the SIEM for unauthorized VPN logons, starting at low severity. Low severity returned nothing. Medium severity returned two events: 186.215.107.189 enumerated the VPN portal at 09:14:33, then probed client endpoints. This looked like reconnaissance for exposed endpoints and vulnerabilities.
 
 ### 2. Analysis
 
@@ -41,7 +41,7 @@ Between 20:54 and 21:09, the attacker created a volume shadow copy of the C driv
 
 ### 3. Findings
 
-- **09:14:33 UTC:** Portal banner and Mobile Access endpoints enumerated from 186.215.10.189. [confirm IP: a later finding lists 186.215.107.189]
+- **09:14:33 UTC:** Portal banner and Mobile Access endpoints enumerated from 186.215.107.189.
 - **09:29:02 / 09:39:02:** Client endpoints probed from the same IP. [confirm time: the triage section says 09:29:02]
 - **11:26:48:** Path traversal from 103.243.24.124 in the request body, reading /etc/shadow (CVE-2024-24919).
 - **11:31:16:** Gateway returned the contents of /etc/shadow.
