@@ -14,7 +14,7 @@ An internet-facing Check Point Quantum security gateway was exploited through CV
 
 ## Scenario
 
-Aldermere Logistics Group terminates its remote-access VPN on a Check Point gateway in the DMZ. The gateway authenticates staff against Active Directory (aldermere.local). [TODO: the original scenario text ends mid-sentence; paste the full SOCSimulator text or remove this paragraph.]
+Aldermere Logistics Group, a freight and logistics firm, terminates its remote-access VPN on a Check Point Quantum security gateway that sits in the DMZ and authenticates staff against Active Directory (aldermere.local). On the day in question the SOC saw a scatter of low-priority events that nobody tied together: unfamiliar requests to the public VPN portal in the morning, a successful VPN login by an account that no human owns in the evening, and, late at night, directory-tooling activity on the domain controller. By the time anyone looked closely, a copy of the Active Directory database had been staged for theft.
 
 ## Investigation
 
