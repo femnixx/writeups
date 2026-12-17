@@ -195,6 +195,51 @@ Investigated an LLMNR poisoning and NTLM relay attack — my first exposure to t
 
 ---
 
+## Homelab & Detection Rules
+
+### Sigma rule: Malicious Hidden PowerShell Instance Creation
+
+Detects an encoded PowerShell instance spawned from a parent script host (wscript/cscript) — a common living-off-the-land attack chain for obfuscated payload delivery.
+
+```yaml
+title: Malicious Hidden PowerShell Instance Creation
+id: 7b3f9a1c-4d2e-4f8a-9c5b-1e6d8a2f3c4b
+status: test
+description: Detects an encoded powershell instance spawned from a parent process.
+author: femnixx
+date: 2026/12/17
+references:
+    - https://attack.mitre.org/techniques/T1027/010/
+    - https://attack.mitre.org/techniques/T1059/001/
+tags:
+    - attack.T1027.010
+    - attack.T1059.001
+    - attack.execution
+    - attack.defense_evasion
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith:
+            - '\wscript.exe'
+            - '\cscript.exe'
+        CommandLine|contains:
+            - '-EncodedCommand'
+            - '-enc'
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Legitimate processes executing a process and/or a native made user-made custom macro.
+level: high
+```
+
+**Why this rule:** Wscript/cscript spawning encoded PowerShell is a classic script-based attack chain used to deliver and execute obfuscated payloads while evading signature-based detection. The rule correlates three signals — script host parent, encoded PowerShell flag, and PowerShell image — to reduce false positives while catching the technique.
+
+---
+
 ## Background
 
 Alongside this security practice, I have professional and independent software development experience (full-stack web and mobile development — see [resume](./resume.pdf) for details), which directly supports reading technical evidence, working with APIs and system logs, and scripting for analysis tasks.
