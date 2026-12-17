@@ -26,7 +26,7 @@ I filtered alerts from low to critical. Apart from informational events, I found
 
 ### 2. Analysis
 
-The first sign-in attempts came from outside the established egress range, from an unmanaged device, without satisfying MFA. The sign-in attempts were most likely automated, using the credentials the victim had just typed into the fake page. MFA blocked them. [confirm: the logs show the failed attempts, not the phishing click itself]
+The first sign-in attempts came from outside the established egress range, from an unmanaged device, without satisfying MFA. The sign-in attempts were most likely automated, using the credentials the victim had just typed into the fake page. MFA blocked them.
 ![Failed sign-in attempts from an unmanaged device](./images/oauth-failed-signin.png)
 
 The victim then completed the sign-in through the relay and approved the consent prompt. The grant gave the impersonation app read access to email, including offline access. The attacker used that access to read mail, which likely included internal and corporate documents.
@@ -39,7 +39,7 @@ About four hours after the first compromise, a second employee was targeted with
 
 ### 3. Findings
 
-- **2026-05-12 09:18:07–09:18:21 UTC:** Two sign-in attempts blocked after the first victim entered credentials on the fake page. The victim was Ingvild Brattheim, and the sign-in IP was 82.152.132.24, geolocated to Spain. [confirm whether this IP belongs to the attacker or the victim]
+- **2026-05-12 09:18:07–09:18:21 UTC:** Two sign-in attempts blocked after the first victim entered credentials on the fake page. The victim was Ingvild Brattheim, and the sign-in IP was 82.152.132.24, geolocated to Spain.
 - **09:23:12:** The iLSMART impersonation app was granted offline email access.
 - **09:41:28:** The app read mailboxes through Microsoft Graph and enumerated chartering and freight-invoice threads.
 - **13:46:31:** Second compromise: Rasmus Kvalheim, from the same IP, consented to several permissions.
@@ -84,15 +84,7 @@ About four hours after the first compromise, a second employee was targeted with
 **Analyst takeaway**
 - Consent prompts are a credential-free way in — the attacker needed a user's approval, not a password.
 - Persistence through a new MFA method can outlast a password reset; check authentication methods during every account containment.
-- T1539 is session-cookie theft; AiTM is T1557 — verify technique IDs before publishing.
-
-## Detection rule [TODO: add your KQL or Sigma rule for new OAuth consent grants to mail scopes, and for new MFA registrations shortly after an unusual sign-in]
-
-## Lessons learned
-
-- Consent prompts are a credential-free way in. The attacker needed a user's approval, not a password.
-- Persistence through a new MFA method can outlast a password reset. Check authentication methods during every account containment.
-- My first draft had the wrong technique ID for the AiTM step (T1539 is session-cookie theft; AiTM is T1557).
+- T1539 is session-cookie theft; AiTM is T1557.
 
 ## Skills demonstrated
 

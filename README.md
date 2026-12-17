@@ -205,7 +205,7 @@ Detects an encoded PowerShell instance spawned from a parent script host (wscrip
 title: Malicious Hidden PowerShell Instance Creation
 id: 7b3f9a1c-4d2e-4f8a-9c5b-1e6d8a2f3c4b
 status: test
-description: Detects an encoded powershell instance spawned from a parent process.
+description: Detects an encoded powershell instance spawned from a parent script host — common living-off-the-land attack chain for obfuscated payload delivery.
 author: femnixx
 date: 2026/12/17
 references:
@@ -224,15 +224,18 @@ detection:
         ParentImage|endswith:
             - '\wscript.exe'
             - '\cscript.exe'
+            - '\cmd.exe'
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
         CommandLine|contains:
             - '-EncodedCommand'
-            - '-enc'
         Image|endswith:
             - '\powershell.exe'
             - '\pwsh.exe'
     condition: selection
 falsepositives:
-    - Legitimate processes executing a process and/or a native made user-made custom macro.
+    - Legitimate admin automation using encoded PowerShell via script hosts or Office macros
 level: high
 ```
 
@@ -246,9 +249,9 @@ Detects registry persistence through setting a value in the Run key — a common
 
 ```yaml
 title: Registry Run Key Persistence
-id: 12345678-1234-1234-1234-1234567890ab
+id: b64d4161-009f-4009-ab74-cd4471503f0e
 status: test
-description: Detects registry persistence through setting a value in the registry.
+description: Detects registry persistence through setting a value in the Run key.
 author: femnixx
 date: 2026/12/17
 references:
@@ -261,13 +264,13 @@ logsource:
     product: windows
 detection:
     selection:
-        Image|endswith: '\\System32\\reg.exe'
-        TargetObject|contains: '\\CurrentVersion\\Run'
+        Image|endswith: '\System32\reg.exe'
+        TargetObject|contains: '\CurrentVersion\Run'
     filter_msi:
-        ParentImage|endswith: '\\msiexec.exe'
+        ParentImage|endswith: '\msiexec.exe'
     condition: selection and not filter_msi
 falsepositives:
-    - Legitimate admin adding a registry key to change a specific variable
+    - Legitimate admin or software installer adding a registry key under Run
 level: medium
 ```
 
