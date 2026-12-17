@@ -240,6 +240,41 @@ level: high
 
 ---
 
+### Sigma rule: Registry Run Key Persistence
+
+Detects registry persistence through setting a value in the Run key — a common technique for malware to achieve execution at user logon.
+
+```yaml
+title: Registry Run Key Persistence
+id: 12345678-1234-1234-1234-1234567890ab
+status: test
+description: Detects registry persistence through setting a value in the registry.
+author: femnixx
+date: 2026/12/17
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+tags:
+    - attack.execution
+    - attack.T1547.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\\System32\\reg.exe'
+        TargetObject|contains: '\\CurrentVersion\\Run'
+    filter_msi:
+        ParentImage|endswith: '\\msiexec.exe'
+    condition: selection and not filter_msi
+falsepositives:
+    - Legitimate admin adding a registry key to change a specific variable
+level: medium
+```
+
+**Why this rule:** Modifying the `Run` registry key under `CurrentVersion` is a well-known persistence mechanism (MITRE T1547.001). The rule triggers when `reg.exe` writes to the Run key, but excludes installations launched via `msiexec.exe` to reduce noise from legitimate software installers.
+
+---
+
 ## Background
 
 Alongside this security practice, I have professional and independent software development experience (full-stack web and mobile development — see [resume](./resume.pdf) for details), which directly supports reading technical evidence, working with APIs and system logs, and scripting for analysis tasks.
