@@ -80,6 +80,10 @@ The attacker then created an inbox rule that moved messages containing "invoice"
 - Shorter token lifetimes and continuous access evaluation.
 - Phishing awareness training that covers link inspection and reporting.
 
+**Analyst takeaway**
+- Passing MFA does not prove a session is trustworthy — a stolen session cookie skips MFA entirely. Correlate email authentication failures (SPF/DMARC) with sign-in location and later mailbox changes to make the attack clear.
+- Check every MITRE ATT&CK ID against the official site before publishing; my first draft had wrong tactic/technique IDs.
+
 ## Detection rule
 
 ```yaml

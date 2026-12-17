@@ -75,13 +75,18 @@ About four hours after the first compromise, a second employee was targeted with
 - Remove the MFA methods the attacker added, and confirm each one with the user.
 - Search for other users who consented to the same apps.
 
-**Prevention** [TODO: complete this section with your controls]
+**Prevention**
 
 - Admin consent workflow for apps that request mail permissions.
 - Restrict user consent to verified publishers.
 - Phishing-resistant MFA and authentication-method registration only from trusted locations.
 
-**Detection rule** [TODO: add your KQL or Sigma rule for new OAuth consent grants to mail scopes, and for new MFA registrations shortly after an unusual sign-in]
+**Analyst takeaway**
+- Consent prompts are a credential-free way in — the attacker needed a user's approval, not a password.
+- Persistence through a new MFA method can outlast a password reset; check authentication methods during every account containment.
+- T1539 is session-cookie theft; AiTM is T1557 — verify technique IDs before publishing.
+
+## Detection rule [TODO: add your KQL or Sigma rule for new OAuth consent grants to mail scopes, and for new MFA registrations shortly after an unusual sign-in]
 
 ## Lessons learned
 

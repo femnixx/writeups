@@ -25,6 +25,17 @@ Identify an infected Windows client on the network and the domain associated wit
 - Forward findings to DFIR for deeper investigation, since the exact technique (possible fingerprint bypass behavior observed) needs more research to confirm.
 - Research the specific TTPs used, since I flagged a possible fingerprint bypass attempt but want to verify this against known Lumma Stealer behavior before treating it as confirmed.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate the infected host; block 153.92.1.49 and whitepepper.su at the firewall.
+- Forward findings to DFIR for deeper investigation of the flagged technique.
+- Research the specific TTPs used before treating the possible fingerprint bypass as confirmed.
+
+**Analyst takeaway**
+- Traffic volume/dominance is a useful first flag but needs corroboration (object exports, protocol identity data) before concluding which host is infected.
+- When Kerberos identity doesn't match the flagged IP, investigate rather than dismiss — it could indicate an intermediary system or an authentication path detail not yet explained.
+
 ## Notes / things I learned
 - When the Kerberos client identity doesn't match the IP flagged as infected by traffic volume, that's worth investigating rather than dismissing — it could indicate an intermediary system, a shared authentication path, or a detail in the traffic I haven't fully explained yet.
 - Traffic volume/dominance is a useful first flag but needs corroboration (object exports, protocol-specific identity data) before concluding which host is actually infected.

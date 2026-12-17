@@ -29,6 +29,18 @@ Investigate AWS CloudTrail logs (ingested into Splunk) for an external credentia
 - Review CloudTrail for any other CreateUser/AddUserToGroup pairs across the account, since that combination is a strong persistence signal.
 - Consider Service Control Policies (SCPs) to prevent any user, even a compromised admin-level one, from disabling public access blocks on critical buckets.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Disable/rotate the helpdesk.luke credentials immediately.
+- Delete the rogue marketing.mark account and audit for any other unfamiliar IAM users.
+- Re-apply the public access block on backup-and-restore98825501 and audit its access logs for actual data exposure/download during the window it was public.
+- Review CloudTrail for any other CreateUser/AddUserToGroup pairs across the account — that combination is a strong persistence signal.
+
+**Analyst takeaway**
+- Don't just react to the alert — reason about what event name maps to each stage of a compromise (login → data access → exposure → persistence), then build the SPL from there. The investigative logic is transferable even if the query syntax still needs work.
+- CreateUser immediately followed by AddUserToGroup into an admin group is worth alerting on as a specific persistence pattern in AWS.
+
 ## Notes / things I learned
 - This was my first time with Splunk/SPL — the actual investigative logic (which event name maps to which stage of a compromise) came fairly naturally once I thought about what an attacker would need to do at each step, but I needed help with correct query syntax throughout.
 - CreateUser immediately followed by AddUserToGroup (especially into an admin-level group) is a strong, specific persistence signal in AWS environments — worth remembering as a pattern to alert on.

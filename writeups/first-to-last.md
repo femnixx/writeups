@@ -22,5 +22,15 @@ Same overall method as the Kongtuke Rebuke challenge — flagging the infected h
 - Flag the user account (rvance / Robert Vance) for review.
 - Check for lateral movement or similar traffic patterns on other hosts.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate the host and investigate the external communication further.
+- Flag rvance / Robert Vance for review.
+- Check for lateral movement or similar traffic patterns on other hosts.
+
+**Analyst takeaway**
+- Doing this class of challenge repeatedly is turning into a repeatable checklist (identify suspect host → MAC → Kerberos for identity → deduce full name) rather than re-deriving the approach each time — the process is becoming a habit.
+
 ## Notes / things I learned
 - Doing the same category of challenge multiple times is starting to turn into a repeatable checklist (identify suspect host → MAC → Kerberos for identity → deduce full name) rather than re-deriving the approach each time — a sign the process is becoming a habit rather than something I have to think through from scratch on every pcap.

@@ -50,6 +50,20 @@ Given a pcap, reconstruct a full compromise: identify the targeted service, the 
 - Rotate all credentials that were accessible from this host, since root access means everything on it should be considered exposed.
 - Hunt other systems for the same IOC pattern (FTP brute-force attempts, the same reverse shell URL, or Reptile's known indicators).
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate wir3 immediately — root compromise + rootkit means treat the host as fully untrusted.
+- Investigate from an offline forensic image; rootkits like Reptile can hide from live-system tools.
+- Reset the jenny FTP account, enforce strong passwords and account lockout after repeated failures.
+- Remove public write access to the web root or alert on new files written there.
+- Hunt other systems for the same IOC pattern (FTP brute force, reverse-shell URL, Reptile indicators).
+
+**Analyst takeaway**
+- TCP dominance in a pcap tells you nothing — always check the application-layer protocol for what's actually happening.
+- Reading forward in one TCP stream (login → upload → shell → escalate → persist) keeps the full attack sequence intact, faster than jumping between separate searches.
+- The goal for a defender isn't to reproduce the chain — it's to recognize each stage when it shows up in real logs or alerts.
+
 ## What tipped me off
 - Wrong first guess (TCP) taught me to distinguish transport-layer noise from the actual application protocol.
 - Searching for "successful" inside a stream of repeated login attempts was much faster than reading every failed attempt in order.

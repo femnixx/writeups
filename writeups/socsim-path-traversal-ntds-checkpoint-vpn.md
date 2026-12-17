@@ -98,6 +98,11 @@ Between 20:54 and 21:09, the attacker created a volume shadow copy of the C driv
 - Encrypt backups and protect volume shadow copies with access controls.
 - Alert on VPN logons by service accounts, which should not log in interactively.
 
+**Analyst takeaway**
+- A single exposed file read can expose a service account, and that account can become a path into the domain.
+- Living-off-the-land tools such as ntdsutil leave little malware to detect — detection has to rely on process and account behavior.
+- Check the CVE and exact log field before writing a rule; my draft missed that the traversal sat in the request body, not the URL.
+
 ## Detection rule
 
 ```yaml

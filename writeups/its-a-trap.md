@@ -29,6 +29,19 @@ Identify the infected Windows client on a network with an Active Directory domai
 - Check the domain controller and other endpoints for similar traffic patterns, since this is a domain environment and lateral movement across other machines is a real risk.
 - Preserve the pcap for further analysis.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate 10.6.13.133 from the network immediately.
+- Flag rgaines for account review.
+- Check the domain controller and other endpoints for similar traffic patterns — domain environments have real lateral-movement risk.
+- Preserve the pcap for further analysis.
+
+**Analyst takeaway**
+- A low IP number being a server is a common pattern, not a guarantee — confirm role by behavior (who answers vs. who initiates), not address.
+- The DHCP handshake cleanly anchors when a host joined the network and got its identity.
+- A failed WPAD query is routine, not a compromise indicator — don't over-read normal negative DNS responses.
+
 ## Notes / things I learned
 - A low IP number being a server is a common pattern, not a guarantee — confirm role by behavior (who answers vs. who initiates), not just by address.
 - The DHCP handshake (0.0.0.0 broadcasting to 255.255.255.255, then the server responding with a lease) is a clean way to anchor exactly when a host joined the network and got its identity.

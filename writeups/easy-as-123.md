@@ -30,5 +30,18 @@ Identify the infected Windows client on the network from the pcap.
 - Flag the associated user account (brolf / Becka Rolf) for review — check if credentials were compromised.
 - Check other hosts for signs of lateral movement or communication with the same malicious IP.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate/quarantine 10.2.28.88 from the network immediately.
+- Take a forensic image for offline analysis in a controlled VM.
+- Block 45.131.214.85 at the firewall; add to threat intel blacklist.
+- Flag brolf / Becka Rolf for credential-compromise review.
+- Check other hosts for lateral movement or communication with the same malicious IP.
+
+**Analyst takeaway**
+- Quickly pivot from a known IOC (attacker IP) to the affected internal host instead of manually reviewing all conversations.
+- Wireshark's Statistics/Conversations view is faster than filtering by hand each time — build the habit of using it.
+
 ## Reflection
 Skill to improve: quickly pivoting from a known IOC (like the attacker's IP) to identify the affected internal host, rather than manually reviewing all conversations. Also want to get faster at using Wireshark's Statistics/Conversations view instead of filtering by hand each time.

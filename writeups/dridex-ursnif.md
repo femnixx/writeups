@@ -28,6 +28,20 @@ A macro document delivered to a customer led to an Ursnif infection, which in tu
 - Add confirmed IOCs to the threat intel blacklist.
 - Check if other hosts received the same macro document / had similar traffic patterns (lateral spread check).
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate 10.11.27.101 from the network immediately.
+- Preserve the pcap for evidence integrity / chain of custody.
+- Block 185.244.150.230 and cochrimato.com at the firewall — not the full 185.0.0.0/8 range.
+- Investigate other 185.x IPs individually before blocking; confirm each is actually malicious.
+- Add confirmed IOCs to the threat intel blacklist; check other hosts for the same macro-document pattern.
+
+**Analyst takeaway**
+- A shared IP prefix (185.x) is not itself an IOC — confirm via behavior and timing correlation, not just the address range.
+- /8 CIDR blocks are dangerously broad; only use them deliberately for known-bad ranges.
+- Dridex commonly follows Ursnif (macro → Ursnif → Dridex chain) — treat the first-stage infection as a signal to look for follow-up payloads.
+
 ## Notes / things I learned
 - /8, /16, /24, /32 = CIDR notation indicating how many bits of the IP are being matched (a /8 matches only the first octet — e.g. 185.x.x.x — a /32 matches the exact single IP). Broader CIDR blocks should only be used deliberately for known-bad ranges, not as a shortcut when only one IP is confirmed malicious.
 - Dridex commonly arrives as a follow-up payload after an initial Ursnif infection (macro document → Ursnif → Dridex chain).

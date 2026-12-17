@@ -49,6 +49,20 @@ A TeamCity CI/CD server (3.71.79.4:8111) was compromised. Given a pcap, reconstr
 - Block 23.158.56.196 at the perimeter and search logs for other traffic from it.
 - Review other systems the CI server touches (source repos, deploy credentials), since CI servers are high-value pivot points.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate the TeamCity host and its container host; preserve the pcap and disk images.
+- Patch TeamCity to 2023.11.4 or later; treat the build server as fully compromised.
+- Remove the malicious plugin and webshell; hunt for other unknown plugins.
+- Rotate every credential stored on or reachable from the server — CI servers with host-level access are a goldmine for lateral movement.
+- Block 23.158.56.196 at the perimeter; review source repos and deploy credentials the CI server touched.
+
+**Analyst takeaway**
+- Don't dismiss traffic just because it comes from an "external" IP — look at behavior (repeated POSTs to a random .jsp, cmd= requests, container escape) rather than relying on IP reputation alone.
+- No version banner doesn't mean no version — a build-number lookup plus vendor release notes can recover it.
+- Follow TCP Stream is faster than reading every packet; start from the strongest signal (webshell traffic) and work outward.
+
 ## What tipped me off
 - Attacker IP: not because it was external (legitimate users were too), but because of behavior — repeated POSTs to a random-named .jsp under /plugins/, followed by cmd= requests, a container escape, and tampering with a credentials file. No administrator operates a server that way. In a real case I'd also confirm against allowlists, VPN ranges, and change tickets before calling it malicious.
 - Webshell: `http contains "cmd="` gave a readable log of every command run.

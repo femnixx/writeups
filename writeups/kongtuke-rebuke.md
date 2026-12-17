@@ -26,6 +26,18 @@ Identify the infected Windows client on the network from the pcap: IP, MAC addre
 - Flag the associated user account for review.
 - Check other hosts for the same beaconing interval pattern (possible lateral spread).
 
+## Response and recommendations
+
+**Containment / remediation**
+- Isolate the infected host from the network immediately.
+- Investigate the beaconing destination further — regular interval communication to an external host is a strong C2 indicator even before threat-intel confirmation.
+- Flag the associated user account for review.
+- Check other hosts for the same beaconing interval pattern (possible lateral spread).
+
+**Analyst takeaway**
+- Recognizing beaconing behavior on its own — without being told which IP is bad — is more advanced and more realistic, since real C2 IPs aren't handed to you in advance.
+- Don't rely on memory for IP/MAC values; re-verify against the source pcap before finalizing findings.
+
 ## Notes / things I learned
 - This is a step up from pivoting off a given IOC (like in "Easy as 123"): here, the signal was **behavioral** — the interval and repetition of connections — rather than the IP being pre-identified as bad. Recognizing beaconing behavior on its own, without being told which IP to look for, is a more advanced (and more realistic) skill, since real C2 IPs aren't usually handed to you in advance.
 - Marked IP and MAC as "likely" since I want to re-verify these against the source pcap rather than relying purely on memory when writing this up after the fact.

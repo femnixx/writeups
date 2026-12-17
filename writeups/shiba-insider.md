@@ -27,6 +27,17 @@ Investigate a pcap and an associated file to uncover hidden credentials and a fi
 - Treat any recovered credentials as compromised and rotate them.
 - Flag the use of steganography as a data-hiding/exfiltration technique worth watching for in outbound traffic (unusually large image files, image uploads to unusual destinations).
 
+## Response and recommendations
+
+**Containment / remediation**
+- Treat recovered credentials as compromised; rotate them.
+- Flag steganography as a data-hiding/exfiltration technique worth watching in outbound traffic (unusually large image files, image uploads to unusual destinations).
+
+**Analyst takeaway**
+- Base64 is a common way plaintext credentials get lightly obscured — try a decode when a string looks like meaningless characters but matches encoded-text patterns.
+- ExifTool (metadata) and Steghide (hidden payload extraction) are the standard pairing for image steganography — reach for these first next time instead of asking.
+- Recognizing steganography toolkits and file-ID formats is a skill to build; this was as much a "learn the toolkit" exercise as an investigation.
+
 ## Notes / things I learned
 - Base64 is a common way plaintext credentials get lightly obscured in traffic or files — always worth trying a decode when a string looks like meaningless characters but is the right length/pattern for encoded text.
 - ExifTool (metadata) and Steghide (hidden payload extraction) are the standard pairing for basic image steganography challenges — worth remembering as the first two tools to reach for next time, rather than needing to ask again.

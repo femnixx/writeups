@@ -27,6 +27,19 @@ Investigate a retail web application compromise involving a stored XSS attack th
 - Review the application for other unsanitized inputs vulnerable to the same class of attack.
 - Check logs for any actions taken using the stolen session token between theft and invalidation.
 
+## Response and recommendations
+
+**Containment / remediation**
+- Invalidate the stolen session token immediately; force re-authentication for the affected admin account.
+- Identify and patch the vulnerable input that allowed stored XSS to persist.
+- Block 111.224.180.128 at the firewall.
+- Review the application for other unsanitized inputs vulnerable to the same class.
+- Check logs for actions taken using the stolen session between theft and invalidation.
+
+**Analyst takeaway**
+- gobuster's rapid, repeated path-probing pattern is a recognizable reconnaissance signature — similar in concept to Nmap scanning.
+- Stored XSS is more dangerous than reflected XSS: any user who visits the affected page is exposed, no click required.
+
 ## Notes / things I learned
 - gobuster's request pattern (rapid, repeated requests probing many paths) is a recognizable reconnaissance signature, similar in concept to Nmap's scanning pattern from other labs.
 - Stored XSS is more dangerous than reflected XSS specifically because it doesn't require tricking a specific victim into clicking a crafted link — any user (including an admin) who simply visits the affected page is exposed.
