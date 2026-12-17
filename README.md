@@ -137,6 +137,39 @@ Currently working through this one. Solved so far: identified the reconnaissance
 
 ---
 
+### 🔍 EvilProxy AiTM: Microsoft 365 Session-Cookie Replay
+**Source:** SOCSimulator | **Category:** Cloud Identity / Phishing | **Difficulty:** Medium/Intermediate
+
+Traced a job-themed phishing link that abused an open redirect to an EvilProxy adversary-in-the-middle page proxying the real Microsoft 365 sign-in. The attacker reused the post-MFA session cookie, created an inbox rule to hide invoice emails, and set up exfiltration.
+
+**Key skills demonstrated:** log analysis, threat hunting, detection engineering, ATT&CK mapping, incident documentation.
+
+[Read the full write-up →](./writeups/socsim-evilproxy-aitm-m365.md)
+
+---
+
+### 🔍 Illicit OAuth Consent Campaign: Entra ID Impersonation
+**Source:** SOCSimulator | **Category:** Cloud Identity / OAuth | **Difficulty:** Medium
+
+Investigated a mass illicit OAuth consent campaign targeting a maritime logistics tenant. The operators registered multitenant Entra apps impersonating trusted SaaS brands, proxied sign-ins through an AiTM relay, read mailboxes over Microsoft Graph, and registered a new MFA method to persist after a password reset.
+
+**Key skills demonstrated:** cloud identity triage, OAuth consent analysis, threat hunting, ATT&CK mapping, incident documentation.
+
+[Read the full write-up →](./writeups/socsim-illicit-oauth-consent-campaign.md)
+
+---
+
+### 🔍 Path Traversal to NTDS: Check Point VPN to Active Directory Theft
+**Source:** SOCSimulator | **Category:** Network Intrusion / VPN Attack | **Difficulty:** Medium
+
+Reconstructed exploitation of CVE-2024-24919, an unauthenticated path traversal on a Check Point VPN gateway. The attacker read /etc/shadow and a VPN/LDAP config to recover a service-account credential, logged in over the VPN, and extracted the Active Directory database (ntds.dit) from a volume shadow copy using living-off-the-land tools.
+
+**Key skills demonstrated:** log analysis, threat hunting, ATT&CK mapping, detection engineering, incident documentation.
+
+[Read the full write-up →](./writeups/socsim-path-traversal-ntds-checkpoint-vpn.md)
+
+---
+
 ## Guided Lab Sessions
 
 These are real investigations on real lab evidence, using each platform's own tools and hints — but on topics I had little or no prior exposure to, so I leaned much more heavily on real-time explanation than in the investigations above. Labeling this honestly since the process looked different, even though the underlying lab work is genuine.
