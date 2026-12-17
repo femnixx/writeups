@@ -61,28 +61,6 @@ The attacker then created an inbox rule that moved messages containing "invoice"
 | Credential Access | Steal Web Session Cookie | T1539 |
 | Defense Evasion | Hide Artifacts: Email Hiding Rules | T1564.008 |
 
-## Detection rule (draft)
-
-```yaml
-title: Entra ID Sign-in From Known AiTM Proxy Infrastructure
-status: experimental
-description: Flags Entra ID sign-ins from IP addresses tied to this EvilProxy campaign.
-logsource:
-    product: azure
-    service: signinlogs
-detection:
-    selection_malicious_ips:
-        IPAddress:
-            - '185.173.41.18'
-            # Add other confirmed proxy IPs as valid IPv4 addresses.
-    # TODO: confirm the session-reuse field name in your Azure sign-in schema
-    # before adding it as a second condition.
-    condition: selection_malicious_ips
-falsepositives:
-    - Unlikely for confirmed attacker infrastructure; validate before blocking.
-level: critical
-```
-
 ## Response and recommendations
 
 **Containment and remediation**

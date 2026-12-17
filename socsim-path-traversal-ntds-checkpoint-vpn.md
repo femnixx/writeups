@@ -88,30 +88,6 @@ Between 20:54 and 21:09, the attacker created a volume shadow copy of the C driv
 - Treat every credential on the gateway and in the VPN configuration as compromised, and rotate them.
 - Patch CVE-2024-24919 and check the gateway for webshells or added accounts.
 
-**Detection rule (draft)**
-
-```yaml
-title: Path Traversal Targeting Check Point VPN Portal Credential Files
-status: experimental
-description: Flags traversal requests that try to read password hashes or VPN/LDAP config files on the Check Point portal.
-logsource:
-    product: checkpoint
-    service: webserver
-detection:
-    selection_traversal:
-        url|contains: '..'
-    selection_sensitive_file:
-        url|contains:
-            - 'etc/shadow'
-            - 'vpn_ldap.conf'
-    # Note: in this case the traversal was in the request body, not the URL.
-    # Check which field your logs record before relying on url|contains.
-    condition: selection_traversal and selection_sensitive_file
-falsepositives:
-    - Authorized vulnerability scanning; exclude scanner addresses after validating them.
-level: critical
-```
-
 **Prevention**
 
 - Patch the gateway and reduce its exposure. Remove software banners and version details from responses.
