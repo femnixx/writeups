@@ -1,0 +1,41 @@
+id: 7a3f9c14-2b8e-4d6a-9f1c-8e4b2a7d5c30
+status: experimental
+level: high
+metadata:
+  title: Certutil Remote Payload Download
+  author: femnixx
+  description: Detects remote payload execution processes originating from certutil via LOLBIN
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  product: custom-windows-sysmon
+  category: process_creation
+detection:
+  selection_binary:
+    - process.executable|endswith: '\certutil.exe'
+    - process.pe.original_file_name: 'CertUtil.exe'
+  selection_parent:
+    process.parent.executable|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\winword.exe'
+      - '\wscript.exe'
+  selection_flags_1:
+    process.command_line|contains|all:
+      - '-split'
+      - '-f'
+  selection_flags_2:
+    process.command_line|contains:
+      - '-verifyctl'
+      - '-urlcache'
+      - '/verifyctl'
+      - '/urlcache'
+  filter_positive_urls:
+    process.parent.executable|endswith:
+      - '\svchost.exe'
+      - '\services.exe'
+  condition: selection_binary and selection_parent and selection_flags_1 and selection_flags_2 and not filter_positive_urls
+falsepositives:
+  - Regular verification of digital certificate
+  - IT admins inspecting, installing, managing, and/or renewing/revoking certificates
