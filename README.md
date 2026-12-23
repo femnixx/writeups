@@ -2,7 +2,7 @@
 
 Computer Science student (Universitas Brawijaya) building hands-on blue team skills in network forensics, malware analysis, and SIEM monitoring, with a software development background.
 
-📍 Malang, Indonesia | 📧 suryapradipta06@gmail.com | 🔗 [github.com/femnixx](https://github.com/femnixx)
+📍 Malang, Indonesia | 📧 femnitality@gmail.com | 🔗 [github.com/femnixx](https://github.com/femnixx)
 
 ---
 

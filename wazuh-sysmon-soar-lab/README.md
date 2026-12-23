@@ -3,7 +3,7 @@
 End-to-end detection engineering lab simulating MITRE ATT&CK **T1105 (Ingress Tool Transfer)** via LOLBin abuse (`certutil.exe`), detected with a custom Sigma rule and contained through Wazuh 5.0 Active Response.
 
 **Author:** Surya Pradipta — Blue Team / SOC Analyst Portfolio  
-**Contact:** suryapradipta06@gmail.com · [github.com/femnixx](https://github.com/femnixx) · Malang, Indonesia
+**Contact:** femnitality@gmail.com · [github.com/femnixx](https://github.com/femnixx) · Malang, Indonesia
 
 ---
 
