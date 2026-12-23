@@ -1,0 +1,71 @@
+{
+  "name": "Certutil-Active-Response",
+  "type": "monitor",
+  "monitor_type": "active_response_monitor",
+  "enabled": true,
+  "schedule": {
+    "period": {
+      "interval": 1,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "search": {
+        "indices": [
+          "wazuh-findings-v5-system-activity"
+        ],
+        "query": {
+          "size": 10,
+          "query": {
+            "bool": {
+              "filter": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "from": "{{period_end}}||-1m",
+                      "to": "{{period_end}}",
+                      "include_lower": true,
+                      "include_upper": true,
+                      "format": "epoch_millis"
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "wazuh.rule.level": "high"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "active_response_trigger": {
+        "name": "Trigger-Certutil-Remediation",
+        "severity": "2",
+        "condition": {
+          "script": {
+            "source": "ctx.results[0].hits.total.value > 0",
+            "lang": "painless"
+          }
+        },
+        "actions": [
+          {
+            "name": "Block-and-Remediate-Certutil",
+            "active_response": {
+              "name": "Win-Remediate-Certutil",
+              "executable": "remediate-certutil.cmd",
+              "location": "local",
+              "type": "stateless"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
