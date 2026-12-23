@@ -285,7 +285,9 @@ level: medium
 
 ### Wazuh native rules
 
-Wazuh doesn't read Sigma directly — convert via `sigmac -t wazuh` or deploy the native XML rules below under `writeups/wazuh/`. Place them in `/var/ossec/etc/rules/local/` on your Wazuh manager and restart the manager.
+> **Wazuh 4.x (Legacy XML):** 4.x doesn't evaluate Sigma natively — convert via `sigmac -t wazuh` or deploy the equivalent native XML rules below under `writeups/wazuh/` into `/var/ossec/etc/rules/local/` on the manager and restart it.
+
+> **Wazuh 5.0 (Current):** 5.0 evaluates Sigma YAML natively against the Wazuh Common Schema (WCS) and orchestrates containment through Active Response Monitors (Monitor → Trigger → Action) — no `sigmac`/XML conversion or manager restart required. See the **SOAR & Automated Containment Lab** below for the 5.0-native pipeline.
 
 | Rule | File | MITRE | Level |
 |------|------|-------|-------|
@@ -298,6 +300,15 @@ Wazuh doesn't read Sigma directly — convert via `sigmac -t wazuh` or deploy th
 - Sysmon must be installed and configured on the Windows endpoints for Event IDs 1 and 13 to fire.
 - Test in `status: test` mode first, then promote to production once false positives are tuned in your environment.
 
+---
+
+### SOAR & Automated Containment Lab
+
+- **Simulation:** Recreates MITRE ATT&CK T1105 (Ingress Tool Transfer) by abusing `certutil.exe -urlcache -split -f` from `cmd.exe` to pull a staged payload from a mock C2.
+- **Detection:** A custom, rename-resistant Sigma rule requires both the `certutil.exe` path and the PE `process.pe.original_file_name` ("CertUtil.exe"), scoped to suspicious parents and filtered against legitimate service contexts.
+- **Containment:** High-severity findings drive a Wazuh 5.0 Active Response chain (Monitor → Trigger → Action) that force-terminates the malicious process and deletes the staged payload on the endpoint.
+
+[Read the full lab →](./wazuh-sysmon-soar-lab/)
 
 ---
 
