@@ -376,6 +376,22 @@ Automated containment is orchestrated directly via Wazuh 5.0 Active Response Pro
 
 ---
 
+## Quantitative Benchmarks & Validation Matrix
+
+| Metric / Benchmark | Measured Result | Engineering Context |
+|---|---|---|
+| Telemetry ingestion latency | < 2 seconds | Process execution → Wazuh 5.0 Indexer ingestion via Sysmon Event ID 1 (`Microsoft-Windows-Sysmon/Operational`). |
+| Mean Time to Respond (MTTR) | ≤ 60 seconds | High-severity finding → 1-minute Active Response Monitor fires `Trigger-Certutil-Remediation` → `remediate-certutil.cmd`/`remediate-certutil.ps1` terminates malicious PID → deletes `C:\Users\Public\staged_payload.txt` (`Test-Path` verified False). |
+| Detection coverage & evasion validation | 4 / 4 (100%) | Standard `-urlcache -split -f` over HTTP/HTTPS; slash-prefixed `/urlcache /split /f`; T1036.003 binary renaming caught via `process.pe.original_file_name: 'CertUtil.exe'`; multi-parent chains (`cmd.exe`, `powershell.exe`, `winword.exe`, `wscript.exe`). |
+| False-positive reduction | 0 | Dual-flag correlation (`-split` + `-f` alongside `-urlcache`/`-verifyctl`) plus filtering `svchost.exe`/`services.exe` across baseline Windows endpoint telemetry. |
+| Host vulnerability context | 4,691 CVEs (126 Critical, 3,335 High) | Wazuh Syscollector inventory on Windows 10 22H2 (build 10.0.19045.2965). |
+
+### Resume & Interview Talking Points
+
+Reduced manual Tier-1 triage from ~15–30 minutes down to ≤ 60 seconds automated containment for MITRE ATT&CK T1105 (Ingress Tool Transfer), spanning detection engineering (rename-resistant Sigma rule mapped to Wazuh Common Schema) through automated endpoint remediation via Wazuh 5.0 Active Response.
+
+---
+
 ## Proof of Execution
 
 End-to-end execution was confirmed with captured evidence under `evidence/`.
