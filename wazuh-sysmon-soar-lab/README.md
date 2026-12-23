@@ -41,7 +41,8 @@ wazuh-sysmon-soar-lab/
 │   ├── remediate-certutil.ps1     # PowerShell containment logic (reads alert JSON on stdin)
 │   └── remediate-certutil.cmd     # .cmd wrapper invoked by Wazuh Active Response
 ├── wazuh/
-│   └── active-response/           # Active Response monitor + trigger configuration
+│   └── active-response/
+│       └── certutil-active-response-monitor.json   # Monitor + trigger + action definition
 ├── evidence/                      # Proof-of-execution screenshots
 │   ├── finding.png
 │   ├── monitor-trigger.png
@@ -357,7 +358,7 @@ try {
 
 ### 4. Wiring the SOAR Pipeline (Monitor → Trigger → Active Response)
 
-Automated containment is orchestrated directly via Wazuh 5.0 Active Response Profiles and Active Response Monitors (replacing static XML `<active-response>` blocks in `ossec.conf`):
+Automated containment is orchestrated directly via Wazuh 5.0 Active Response Profiles and Active Response Monitors (replacing static XML `<active-response>` blocks in `ossec.conf`). The full monitor/trigger/action definition is exported in `wazuh/active-response/certutil-active-response-monitor.json`:
 
 1. **Register Active Response Profile** (Explore → Active Responses):
    - Name: `Win-Remediate-Certutil`
